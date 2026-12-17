@@ -1,0 +1,37 @@
+{
+	"required": true,
+	"package": "mchorse.blockbuster.mixin.client",
+	"compatibilityLevel": "JAVA_21",
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"client": [
+		"BackgroundRendererCurveMixin",
+		"BackgroundRendererOutsideSkyMixin",
+		"CameraMixin",
+		"ChatHudMixin",
+		"ClientWorldCurveMixin",
+		"DebugHudMixin",
+		"EntityPrevPrevPosMixin",
+		"GameRendererMixin",
+		"InGameHudMixin",
+		"IntegratedServerCaptureMixin",
+		"ItemRendererHolderMixin",
+		"KeyBindingKeyMapAccessor",
+		"LivingEntityRendererGifMixin",
+		"LivingEntityRendererOutsideLabelMixin",
+		"MinecraftClientMixin",
+		"MouseMixin",
+		"PlayerEntityRendererArmPoseMixin",
+		"ReloadableResourceManagerImplMixin",
+		"RenderTickCounterMixin",
+		"TextureManagerAccessor",
+		"WindowMixin",
+		"WorldCelestialCurveMixin",
+		"WorldRendererLightmapMixin",
+		"WorldRendererMixin",
+		"WorldRendererOutsidePlayerMixin",
+		"WorldRendererParticlesMixin",
+		"ScreenshotRecorderMixin"
+	]
+}

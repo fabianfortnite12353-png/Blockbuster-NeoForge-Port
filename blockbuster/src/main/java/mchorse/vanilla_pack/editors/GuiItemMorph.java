@@ -1,0 +1,28 @@
+package mchorse.vanilla_pack.editors;
+
+import mchorse.mclib.client.gui.utils.keys.IKey;
+import mchorse.metamorph.api.morphs.AbstractMorph;
+import mchorse.metamorph.client.gui.editor.GuiAbstractMorph;
+import mchorse.metamorph.util.MMIcons;
+import mchorse.vanilla_pack.editors.panels.GuiItemPanel;
+import mchorse.vanilla_pack.morphs.ItemMorph;
+import net.minecraft.client.Minecraft;
+
+public class GuiItemMorph extends GuiAbstractMorph<ItemMorph>
+{
+    public GuiItemPanel item;
+
+    public GuiItemMorph(Minecraft mc)
+    {
+        super(mc);
+
+        this.defaultPanel = this.item = new GuiItemPanel(mc, this);
+        this.registerPanel(this.item, IKey.lang("metamorph.gui.editor.item_morph"), MMIcons.ITEM);
+    }
+
+    @Override
+    public boolean canEdit(AbstractMorph morph)
+    {
+        return morph instanceof ItemMorph;
+    }
+}

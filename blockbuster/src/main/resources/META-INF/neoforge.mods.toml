@@ -1,0 +1,44 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "GPL-3.0-only"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "Blockbuster"
+authors = "McHorse (original Blockbuster, McLib, Metamorph, Aperture, Chameleon); NeoForge 1.21.1 port"
+description = '''Design, direct and act in your own Minecraft machinimas. Full port of Blockbuster with bundled McLib, Metamorph, Aperture and Chameleon, for NeoForge 1.21.1.'''
+displayURL = "https://github.com/mchorse/blockbuster"
+logoFile = "logo.png"
+
+[[dependencies.${mod_id}]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neo_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${mc_version}]"
+ordering = "NONE"
+side = "BOTH"
+
+[[mixins]]
+config = "blockbuster.mixins.json"
+
+[[mixins]]
+config = "blockbuster.client.mixins.json"
+
+[[mixins]]
+config = "metamorph.mixins.json"
+
+[[mixins]]
+config = "metamorph.client.mixins.json"
+
+[[mixins]]
+config = "blockbuster.iris.mixins.json"
+
+[[accessTransformers]]
+file = "META-INF/accesstransformer.cfg"

@@ -1,0 +1,15 @@
+{
+	"required": true,
+	"package": "mchorse.metamorph.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"mixins": [
+		"CreeperEntityAccessor",
+		"EntityTypeAccessor",
+		"PlayerEntityDimensionsMixin",
+		"PlayerEntitySoundMixin",
+		"SkullBlockEntityProfileInvoker"
+	]
+}

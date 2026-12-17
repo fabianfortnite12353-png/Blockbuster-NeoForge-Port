@@ -1,0 +1,74 @@
+plugins {
+    id 'net.neoforged.moddev'
+}
+
+base {
+    archivesName = 'blockbuster'
+}
+
+neoForge {
+    version = project.neo_version
+
+    // Access Transformer (Ersatz für das Fabric-AccessWidener-File)
+    accessTransformers.from('src/main/resources/META-INF/accesstransformer.cfg')
+
+    runs {
+        client {
+            client()
+            if (project.hasProperty('windowSize')) { def wh = project.property('windowSize').split('x'); programArgument '--width'; programArgument wh[0]; programArgument '--height'; programArgument wh[1] }
+            if (project.hasProperty('quickWorld')) { programArgument '--quickPlaySingleplayer'; programArgument project.property('quickWorld') }
+            if (project.hasProperty('mixinAudit')) { systemProperty 'blockbuster.mixinAudit', 'true'; systemProperty 'blockbuster.mixinAudit.exit', 'true' }
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+    }
+
+    mods {
+        "${project.mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+repositories {
+    maven {
+        url 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+
+dependencies {
+    // Iris (Shader-Support): nur zum Kompilieren der Kompat-Mixins; zur Laufzeit optional. Mit -PwithIris auch im Dev-Client (inkl. Sodium).
+    compileOnly("maven.modrinth:iris:${project.iris_version}") { transitive = false }
+    if (project.hasProperty('withIris')) {
+        runtimeOnly("maven.modrinth:iris:${project.iris_version}") { transitive = false }
+        runtimeOnly("maven.modrinth:sodium:${project.sodium_version}") { transitive = false }
+    }
+
+    // javax.vecmath wird vom Fabric-Port (jar-in-jar) mitgeliefert
+    implementation 'javax.vecmath:vecmath:1.5.2'
+    // Dev-Runtime: Bibliotheken muessen in die Spiel-Schicht (in Produktion erledigt das jarJar)
+    additionalRuntimeClasspath 'javax.vecmath:vecmath:1.5.2'
+    jarJar(implementation('javax.vecmath:vecmath:1.5.2')) {
+        version { strictly '[1.5.2,1.6)'; prefer '1.5.2' }
+    }
+}
+
+tasks.withType(ProcessResources).configureEach {
+    var props = [
+        mod_id     : project.mod_id,
+        mod_version: project.version,
+        mc_version : project.minecraft_version,
+        neo_version: project.neo_version
+    ]
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand props
+    }
+}
+
+tasks.withType(JavaCompile).configureEach { options.compilerArgs += ['-Xmaxerrs','200000','-Xmaxwarns','0','-XDshould-stop.ifError=FLOW','-XDshould-stop.at=FLOW'] }

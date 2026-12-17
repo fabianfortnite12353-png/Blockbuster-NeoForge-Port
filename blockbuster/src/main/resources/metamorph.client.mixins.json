@@ -1,0 +1,16 @@
+{
+	"required": true,
+	"package": "mchorse.metamorph.mixin.client",
+	"compatibilityLevel": "JAVA_21",
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"client": [
+		"EntityRendererNameMixin",
+		"KeyboardMorphMixin",
+		"LivingEntityRendererFadeMixin",
+		"LivingEntityRendererFeaturesAccessor",
+		"LivingEntityRendererSelectorMixin",
+		"PlayerEntityRendererMixin"
+	]
+}

@@ -1,0 +1,76 @@
+{
+    "sources": [
+        {
+            "type": "single",
+            "resource": "blockbuster:blocks/black"
+        },
+        {
+            "type": "single",
+            "resource": "blockbuster:blocks/blue"
+        },
+        {
+            "type": "single",
+            "resource": "blockbuster:blocks/cyan"
+        },
+        {
+            "type": "single",
+            "resource": "blockbuster:blocks/green"
+        },
+        {
+            "type": "single",
+            "resource": "blockbuster:blocks/purple"
+        },
+        {
+            "type": "single",
+            "resource": "blockbuster:blocks/red"
+        },
+        {
+            "type": "single",
+            "resource": "blockbuster:blocks/white"
+        },
+        {
+            "type": "single",
+            "resource": "blockbuster:blocks/yellow"
+        },
+        {
+            "type": "single",
+            "resource": "blockbuster:blocks/director_block_blank"
+        },
+        {
+            "type": "single",
+            "resource": "blockbuster:blocks/director_block_current_start"
+        },
+        {
+            "type": "single",
+            "resource": "blockbuster:blocks/director_block_current_stop"
+        },
+        {
+            "type": "single",
+            "resource": "blockbuster:blocks/director_block_side"
+        },
+        {
+            "type": "single",
+            "resource": "blockbuster:blocks/director_block_start"
+        },
+        {
+            "type": "single",
+            "resource": "blockbuster:blocks/director_block_stop"
+        },
+        {
+            "type": "single",
+            "resource": "blockbuster:blocks/model_side"
+        },
+        {
+            "type": "single",
+            "resource": "blockbuster:items/actor_config"
+        },
+        {
+            "type": "single",
+            "resource": "blockbuster:items/playback"
+        },
+        {
+            "type": "single",
+            "resource": "blockbuster:items/register"
+        }
+    ]
+}

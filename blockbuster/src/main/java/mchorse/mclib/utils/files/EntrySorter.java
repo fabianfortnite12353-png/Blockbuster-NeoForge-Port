@@ -1,0 +1,25 @@
+package mchorse.mclib.utils.files;
+
+import mchorse.mclib.utils.files.entries.AbstractEntry;
+import mchorse.mclib.utils.files.entries.FileEntry;
+import mchorse.mclib.utils.files.entries.FolderEntry;
+
+import java.util.Comparator;
+
+public class EntrySorter implements Comparator<AbstractEntry>
+{
+    @Override
+    public int compare(AbstractEntry o1, AbstractEntry o2)
+    {
+        if (o1 instanceof FolderEntry && o2 instanceof FileEntry)
+        {
+            return -1;
+        }
+        else if (o1 instanceof FileEntry && o2 instanceof FolderEntry)
+        {
+            return 1;
+        }
+
+        return o1.title.compareToIgnoreCase(o2.title);
+    }
+}
