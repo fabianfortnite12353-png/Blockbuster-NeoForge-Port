@@ -1,10 +1,22 @@
+<p align="center"><img src="docs/images/banner.png" alt="Blockbuster for NeoForge" width="720"></p>
+
 # Blockbuster for NeoForge 1.21.1
 
 An unofficial port of [Blockbuster](https://github.com/mchorse/blockbuster) to **NeoForge 1.21.1**. Record actors, direct scenes, morph into any model, plan camera paths and capture video, all inside Minecraft.
 
 The port is based on the Fabric 1.20.4 version ([blockbuster-1204](https://github.com/mchorse/blockbuster-1204)). McLib, Metamorph, Aperture and Chameleon are built into the one jar, so there is nothing else to install. The original mod and all of its tools were made by McHorse; this repository only moves the code to a new loader and Minecraft version. See `ATTRIBUTION.md` for the full list of bundled code and licenses.
 
-<p align="center"><img src="docs/icon-512.png" alt="Blockbuster icon" width="160"></p>
+## What you can do
+
+<img src="docs/images/features.png" alt="Features: actors, recording, scenes, model blocks, custom models, morphs, camera paths, green screen, video capture" width="640">
+
+## From idea to finished shot
+
+<img src="docs/images/workflow.png" alt="Build, record, direct, shoot" width="720">
+
+## What is in the jar
+
+<img src="docs/images/one-jar.png" alt="Blockbuster, McLib, Metamorph, Aperture and Chameleon in one jar, with requirements" width="640">
 
 ## Requirements
 
